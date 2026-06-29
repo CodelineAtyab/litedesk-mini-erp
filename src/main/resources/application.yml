@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: lite-desk
+  config:
+    # This line tells Spring Boot to load your .env file into memory
+    import: optional:file:.env[.properties]
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${OAUTH_CLIENT_ID}
+            client-secret: ${OAUTH_CLIENT_SECRET}
+            scope: openid,profile,email
+
+server:
+  port: 8888
